@@ -1,15 +1,14 @@
 import "dotenv/config";
 import path from "path";
-import { fileURLToPath } from "url";
 import { drizzle } from "drizzle-orm/node-postgres";
 import pg from "pg";
 import * as schema from "@shared/schema";
-
-// Ensure .env is loaded from the root directory when running from subdirectories
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 import dotenv from "dotenv";
-dotenv.config({ path: path.resolve(__dirname, "../.env") });
+
+// Ensure .env is loaded from the root directory when running from subdirectories.
+// Uses process.cwd() instead of import.meta.url so this also works when bundled
+// to CommonJS for production (import.meta is unavailable in CJS output).
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 const { Pool } = pg;
 
